@@ -1,0 +1,388 @@
+/* ==========================================================================
+   UNITCON · MODERN PRECISION
+   Design tokens, reset, base elements, utilities and keyframes.
+   Component and page styles live in App.css.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Tokens: dark (default) ---------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1020;
+  --bg-2: #0d1630;
+  --surface: #121a2d;
+  --surface-2: #18223a;
+  --surface-3: #1e2a46;
+  --glass: rgba(16, 24, 42, 0.72);
+  --border: rgba(148, 170, 220, 0.16);
+  --border-strong: rgba(148, 170, 220, 0.3);
+  --text: #f4f7ff;
+  --text-2: #9aa7c4;
+  --text-3: #7482a2;
+  --accent: #2b63f0;
+  --accent-hover: #3f76ff;
+  --accent-text: #86adff;
+  --accent-soft: rgba(43, 99, 240, 0.18);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.13);
+  --danger: #ff8b95;
+  --danger-soft: rgba(255, 99, 115, 0.12);
+  --warn: #f5c35a;
+  --warn-soft: rgba(245, 195, 90, 0.1);
+  --success: #3ddc9b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --glow: 0 0 0 1px rgba(43, 99, 240, 0.5), 0 0 28px rgba(43, 99, 240, 0.22);
+  --ruler: rgba(134, 173, 255, 0.55);
+  --ruler-faint: rgba(148, 170, 220, 0.22);
+  --blob-a: rgba(43, 99, 240, 0.38);
+  --blob-b: rgba(34, 211, 238, 0.2);
+}
+
+/* ---------- Tokens: light ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f7fc;
+  --bg-2: #eaeff9;
+  --surface: #ffffff;
+  --surface-2: #f2f5fb;
+  --surface-3: #e8edf7;
+  --glass: rgba(255, 255, 255, 0.78);
+  --border: #dde3ef;
+  --border-strong: #c3cce0;
+  --text: #0b1630;
+  --text-2: #4f5b78;
+  --text-3: #6b7694;
+  --accent: #2b63f0;
+  --accent-hover: #1f52d8;
+  --accent-text: #1d4ed8;
+  --accent-soft: rgba(43, 99, 240, 0.09);
+  --cyan: #0891b2;
+  --cyan-soft: rgba(8, 145, 178, 0.1);
+  --danger: #c0283a;
+  --danger-soft: rgba(192, 40, 58, 0.08);
+  --warn: #8a5a00;
+  --warn-soft: rgba(200, 140, 0, 0.1);
+  --success: #0f8a5f;
+  --shadow-sm: 0 1px 2px rgba(15, 30, 70, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 30, 70, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 30, 70, 0.14);
+  --glow: 0 0 0 1px rgba(43, 99, 240, 0.4), 0 6px 22px rgba(43, 99, 240, 0.16);
+  --ruler: rgba(29, 78, 216, 0.5);
+  --ruler-faint: rgba(11, 22, 48, 0.16);
+  --blob-a: rgba(43, 99, 240, 0.16);
+  --blob-b: rgba(8, 145, 178, 0.14);
+}
+
+:root {
+  --font-display: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Radii by role: controls < cards < feature surfaces */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 160ms;
+  --t-card: 240ms;
+  --t-drop: 200ms;
+  --t-swap: 400ms;
+  --t-result: 280ms;
+  --t-page: 480ms;
+
+  --nav-h: 64px;
+  --page-w: 1160px;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+sup {
+  font-size: 0.55em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Visible focus for keyboard users everywhere */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-md);
+  transition: top var(--t-fast) var(--ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+/* Colour transition only while the theme is being switched */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(28px) scale(0.86); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(-16px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-pop {
+  0% { opacity: 0; transform: translateY(30px) scale(0.85); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes result-flash {
+  0% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes blob-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, 30px, 0) scale(1.08); }
+}
+@keyframes blob-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-50px, -20px, 0) scale(1.1); }
+}
+@keyframes leave {
+  to { opacity: 0; transform: scale(0.96) translateY(6px); }
+}
+
+.page-enter {
+  animation: page-in 620ms var(--ease) both;
+}
+.anim-pop {
+  animation: pop-in 800ms var(--spring) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-fade {
+  animation: fade-in 600ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-up {
+  animation: fade-up 600ms var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveal (content is never hidden without JS support – see Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms var(--ease) var(--d, 0ms),
+    transform 520ms var(--ease) var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Reduced motion: keep the layout, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
