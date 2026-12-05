@@ -2,14 +2,14 @@
 
 A frontend-only, dark-glassmorphism React app simulating a full college assessment platform for Students and Admins, powered entirely by localStorage.
 
+Live Site: https://quiznova-app.vercel.app
+
 ## Setup
 
 ```bash
 npm install
 npm run dev
 ```
-
-Open the printed local URL (usually http://localhost:5173).
 
 To build for production:
 ```bash
