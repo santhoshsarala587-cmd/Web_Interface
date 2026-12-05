@@ -1,8 +1,10 @@
-# Skyline Weather v2
+# Skyline Weather
 
 A premium React + Vite weather dashboard: live conditions, 48-hour and 7-day forecasts, analytics charts,
 air quality, official alerts (US), an interactive map, city comparison, a travel planner and rule-based
 weather insights. Frontend-only; no backend required.
+
+Live Site: https://skyline-weather-app-plum.vercel.app/
 
 ## Quick start
 
