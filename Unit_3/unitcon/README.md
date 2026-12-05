@@ -3,6 +3,8 @@
 A fast, private unit converter. 33 converters and 156 units across 9 categories. Every
 conversion runs in the browser: there is no backend, no database and no network API.
 
+Live Site: https://convertix-delta.vercel.app
+
 ## Run it
 
 ```bash
