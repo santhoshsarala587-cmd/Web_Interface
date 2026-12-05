@@ -1,22 +1,14 @@
-# My Passion Journal (v9)
+# My Passion Journal 
 
 A personal passion portfolio: **Travel · Culture · Kabaddi**. React + React Router + Lucide, frontend only.
 
-## Make it yours: one file
-Edit `src/data/profile.js`: your name, portrait (`src/assets/photos/me.jpg`), Kabaddi role/team/journey/achievements,
-extra timeline chapters, and contact email/socials. Empty fields are simply hidden, so nothing looks unfinished.
-Add Kabaddi photos as `src/assets/photos/kabaddi.jpg`, `kabaddi-1.jpg`, … and they appear on Kabaddi, Home and the Gallery.
-Trip dates/notes: `date`, `travelledWith`, `reflection` in `src/data/visitedPlaces.js`.
-
-## What's new in v9
-Theme switcher (light/dark), new hero + About + three-passion panels, culture explorer (7 themes), interactive Kabaddi court,
-animated stats, journey timeline, My Passions page, Contact page, "More" menu, URL-driven wishlist search/filters.
+Live Demo: https://passionverse-five.vercel.app
 
 Run: `npm install` then `npm start` (build: `npm run build`).
 
 ---
 
-# My Travel Journal: personal travel portfolio (React, frontend only)
+# My Travel Journal: personal travel portfolio (React)
 
 Pages: Home · My Story · My Journeys (+ a detail page per journey) · Dream Destinations (+ detail pages) · Travel Map · Gallery,
 plus Cultures and Kabaddi (linked from the footer and Home). No backend, database, login or booking.
@@ -28,10 +20,6 @@ plus Cultures and Kabaddi (linked from the footer and Home). No backend, databas
 - **Gallery:** shows only Munnar, Ooty and Tada Falls (filter by place). Filterable masonry grid with an accessible lightbox (Esc, arrow keys, swipe, focus trap). Every photo is labelled "Stock photo" until you mark photos as your own.
 - **Journeys:** Munnar and Tada Falls each have a cover, intro, story, highlights, gallery, reflections and map link, built from one data object.
 
-## Make it yours
-- Add a journey: copy an entry in `src/data/visitedPlaces.js`. Set `ownPhotos: true` when the photos are yours.
-- Add/remove dream destinations: edit `src/data/dreamDestinations.js` (include `coords` so it appears on the map).
-- "Sample text · edit me" boxes mark spots for your own memories. Set `showPlaceholders = false` in `src/data/site.js` to hide them.
 
 ## Run it
 ```bash
@@ -48,7 +36,7 @@ The site uses real URLs (`/kabaddi`, `/dream-destinations/kyoto`), so the host m
 for unknown paths. Included: `public/_redirects` (Netlify/Cloudflare Pages) and `vercel.json` (Vercel).
 Locally, `npm start` already does this; for a build use `npx serve -s build`.
 
-## Add YOUR photos (no code changes)
+## Add YOUR photos
 Drop files into `src/assets/photos/` and restart `npm start`:
 
 | File | Used for |
@@ -63,18 +51,6 @@ Until a photo exists, those places show a clearly labelled **Illustration** inst
 **Photos included:** Munnar uses six real photos from the open-source *Hello Munnar* app (Kites Foundation, MIT licence; see `src/assets/photos/CREDITS.txt`). The original photographers aren't named there, so for a public site replace them with your own (same file names). **Tada Falls** uses two stock photos of Andhra Pradesh waterfalls linked from Unsplash (Unsplash License; credited on the page and in `CREDITS.txt`). They need an internet connection to load, and fall back to an illustration if they can't. They aren't photos of the Tada trail itself, so add `tada.jpg` when you have one and it replaces them.
 Keep photos under ~400 KB each.
 
-## Where to edit content
-| What | File |
-| --- | --- |
-| Places I've visited (add more here) | `src/data/visitedPlaces.js` |
-| Dream destinations + categories | `src/data/dreamDestinations.js` |
-| Culture sections, greetings | `src/data/cultures.js` |
-| Nav links, **email / socials**, hide placeholders | `src/data/site.js` |
-| Colours, spacing, fonts, radii | `src/styles/variables.css` |
-
-- **Contact:** `contact.email` and `contact.socials` are empty on purpose. Add real details and buttons appear.
-- **Placeholders:** the dashed "to be added" boxes (dates, memories, gallery) are marked as placeholders.
-  Set `showPlaceholders = false` in `src/data/site.js` to hide them once you've written your own content.
 
 ## Structure
 ```
